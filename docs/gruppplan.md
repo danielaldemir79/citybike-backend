@@ -13,6 +13,12 @@ Arbetet delas jämnt. Varje medlem ska bidra med kod eller tester, göra egna co
 
 Projektet ska vara klart senast torsdag 10 december. Leveransen består av länken till gruppens Git-repo och en kort testplan.
 
+Planeringen finns på följande platser:
+
+- [Issues](https://github.com/danielaldemir79/citybike-backend/issues)
+- [Projecttavla](https://github.com/users/danielaldemir79/projects/6)
+- [Milstolpe för inlämningen](https://github.com/danielaldemir79/citybike-backend/milestone/1)
+
 ## Arbetsflöde
 
 - Ingen pushar direkt till `main`.

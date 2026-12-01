@@ -2,6 +2,12 @@
 
 Grupparbete i kursen Test, verifiering och certifiering. Projektet innehåller CityBikes backend, domänlogik, enhets- och integrationstester samt dokumentation av testning och statisk kodanalys.
 
+## Planering
+
+- [Issues](https://github.com/danielaldemir79/citybike-backend/issues)
+- [Projecttavla](https://github.com/users/danielaldemir79/projects/6)
+- [Milstolpe för inlämningen](https://github.com/danielaldemir79/citybike-backend/milestone/1)
+
 ## Teknik
 
 - .NET 10
@@ -83,6 +89,7 @@ tests/
   CityBike.Tests/      enhets- och mocktester
   CityBike.Api.Tests/  integrationstester mot testserver
 docs/
+  00-systembeskrivning.md
   gruppplan.md
   testplan.md
   statisk-analys.md
@@ -111,6 +118,7 @@ fix/kort-beskrivning
 
 ## Dokumentation
 
+- [Systembeskrivning](docs/00-systembeskrivning.md)
 - [Gruppplan](docs/gruppplan.md)
 - [Testplan](docs/testplan.md)
 - [Statisk kodanalys](docs/statisk-analys.md)
