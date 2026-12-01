@@ -1,0 +1,46 @@
+name: Uppgift
+description: Planera en avgränsad uppgift i CityBike Backend
+title: ""
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Syfte
+      description: Vad ska uppgiften lösa?
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Filer och område
+      description: Vilka filer eller mappar får ändras?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptanskriterier
+      description: Skriv en punkt per mätbart krav.
+      placeholder: |
+        - [ ] Krav 1
+        - [ ] Krav 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test och kontroll
+      description: Vilka tester och kommandon ska visa att uppgiften är klar?
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Beroenden
+      description: Ange andra Issues eller skriv Inga.
+    validations:
+      required: true

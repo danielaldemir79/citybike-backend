@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CityBike.Api/CityBike.Api.csproj" />
+    <Project Path="src/CityBike.Core/CityBike.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CityBike.Api.Tests/CityBike.Api.Tests.csproj" />
+    <Project Path="tests/CityBike.Tests/CityBike.Tests.csproj" />
+  </Folder>
+</Solution>
