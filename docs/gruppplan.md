@@ -32,51 +32,49 @@ Planeringen finns på följande platser:
 
 Varje person har högst en uppgift i `In Progress` samtidigt.
 
-## Områden att fördela
+## Kursmoment och repo
 
-### Prissättning
+De fyra övningarna i lektion 6 görs inte på samma plats:
 
-Filer:
+- Moment 1, kodanalys och kodtäckning, görs individuellt i `citybike-code`.
+- Moment 2, branch, pull request och konfliktlösning, görs parvis i ett tillfälligt `citybike-par`.
+- Projektstarten i slutet av moment 2 samt moment 3 och 4 görs i detta grupprepo.
 
-- `src/CityBike.Api/Endpoints/PriceEndpoints.cs`
-- `src/CityBike.Core/PriceCalculator.cs`
-- `tests/CityBike.Tests/PriceCalculatorTests.cs`
-- `tests/CityBike.Api.Tests/PriceEndpointTests.cs`
+Gruppen delar alltså inte upp de fyra övningarna mellan sig. Alla deltar i gruppmomenten, men TripService-reglerna delas mellan medlemmarna.
 
-Målet är tydlig prisvalidering och tester av normala värden, gränser och felaktig indata.
+## TripService-arbete att fördela
 
-### Cyklar
+### Gemensam grund
 
-Filer:
+En person lägger först in lärarens åtta startfiler, den gemensamma testbasen och grunden till `docs/fynd.md`. Startkoden ska kopieras utan att de avsiktliga felen rättas.
 
-- `src/CityBike.Api/Endpoints/BikeEndpoints.cs`
-- `src/CityBike.Api/Repositories/InMemoryBikeRepository.cs`
-- `tests/CityBike.Api.Tests/BikeEndpointTests.cs`
+Detta måste vara granskat och mergat innan övriga börjar skriva TripService-tester.
 
-Målet är tydliga svar för kända och okända cyklar samt verifiering av JSON-innehållet.
+### T1 och T2
 
-### Bokning
+- Okänd resa ger `TripNotFound` utan betalning.
+- Redan avslutad resa ger `AlreadyEnded` utan betalning.
 
-Filer:
+### T3
 
-- `src/CityBike.Api/Endpoints/BookingEndpoints.cs`
-- `src/CityBike.Core/BookingService.cs`
-- `tests/CityBike.Tests/BookingServiceTests.cs`
-- en ny fil för integrationstester av bokningsendpointen
+- Priset följer P1 till P3.
+- Gränsvärdena 0, 59, 60, 61 och 1080 sekunder testas.
+- Minst ett tidsvärde med en del av en sekund testas.
 
-Målet är en endpoint som använder den befintliga bokningslogiken och har både Moq- och integrationstester.
+### T4 och T5
 
-### Administration och säkerhet
+- Lyckad betalning avslutar och sparar resan samt debiterar exakt en gång.
+- Misslyckad betalning lämnar resan oavslutad så att den kan provas igen.
 
-Filer:
+### T6 och integration
 
-- `src/CityBike.Api/Endpoints/AdminEndpoints.cs`
-- `src/CityBike.Api/appsettings.json`
-- `tests/CityBike.Api.Tests/AdminEndpointTests.cs`
+- Sluttid före starttid ger `InvalidTrip` utan betalning.
+- Integrationstest kopplar ihop riktig `TripService`, `InMemoryTripRepository` och `PriceCalculator`.
+- Betalning och klocka ersätts av små testimplementationer.
 
-Målet är att skydda administratörsfunktionen, testa rätt och fel nyckel samt beskriva relevanta GDPR-risker.
+Om ett korrekt test visar ett fel ska felet först dokumenteras i `docs/fynd.md`. Testet får hoppas över med hänvisning till fyndet så att `main` förblir grön. Felen rättas i nästa steg, efter att alla regler har testats.
 
-Områdena tilldelas på projektmötet. Namnen ovan är filägarskap under pågående arbete, inte permanenta roller.
+Övriga områden som pris, cyklar, bokningsendpoint och administration finns kvar på projektets backlogg. TripService, testplanen och kursens sex bedömningspunkter prioriteras först.
 
 ## Så undviker vi merge conflicts
 
@@ -113,21 +111,24 @@ git push -u origin feature/kort-namn
 
 - Gemensam genomgång av krav, struktur och Issues.
 - Alla klonar repot och kör bygg samt tester lokalt.
-- Fyra huvudområden tilldelas.
+- TripService-startkoden och testbasen läggs in först.
+- Reglerna T1 till T6 fördelas mellan medlemmarna.
 - Brancher skapas och draft pull requests öppnas.
 
 ### Tisdag 8 december
 
-- Utveckling och tester inom respektive område.
+- Tester skrivs för T1 till T6 och integrationsflödet.
+- Röda tester kontrolleras mot reglerna och dokumenteras som fynd.
 - Pull requests hålls uppdaterade.
 - Första reviews genomförs så snart en PR är redo.
 
 ### Onsdag 9 december
 
-- Återstående reviews och merge.
+- Dokumenterade TripService-fynd rättas och testerna aktiveras igen.
+- Återstående reviews och merge genomförs.
 - Hela testsviten körs.
 - Statisk kodanalys genomförs och dokumenteras.
-- Testplan och README färdigställs.
+- Testplanens åtta rubriker och README färdigställs.
 - En ny klon används för att prova instruktionerna.
 
 ### Torsdag 10 december
@@ -136,6 +137,22 @@ git push -u origin feature/kort-namn
 - Slutlig testkörning och kontroll av CI.
 - Kontroll av commits, pull requests och reviews för alla medlemmar.
 - Repolänk och testplan lämnas in.
+- Gruppen håller en presentation på cirka tio minuter där alla medverkar.
+- Minst två opponeringsfrågor och en möjlig följdfråga är förberedda.
+- Varje medlem lämnar sin egen skriftliga reflektion på ungefär en halv sida för VG.
+
+## Muntlig redovisning och VG
+
+Presentationen ska:
+
+- förklara teststrategin och varför testnivåerna valdes,
+- visa hur kodgranskning och statisk kodanalys användes,
+- reflektera över hur GDPR och CE påverkade tekniska val,
+- koppla ihop testmetoder, kodstruktur och regelverk på en djupare nivå.
+
+Opponeringen ska innehålla minst två konkreta frågor om den andra gruppens val. För VG-nivå bör frågorna koppla ihop testmetoder, kodstruktur och regelverk, och gruppen ska lyssna på svaret och ställa en relevant följdfråga.
+
+Den individuella reflektionen är personlig och lämnas in av var och en senast vid redovisningen. Den ska vara ungefär en halv sida och beskriva den egna insatsen, viktiga val, lärdomar och hur testmetoder, kodstruktur och regelverk hänger ihop.
 
 ## Definition of done
 
