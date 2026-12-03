@@ -41,4 +41,22 @@ public class TripServiceT4T5Tests : TripServiceTestBase
             && t.EndedAtUtc == expectedEnd
             && t.Price == expectedPrice)));
     }
+
+    [Fact]
+    public void EndTrip_PaymentSucceeds_SavesAndChargesExactlyOnce()
+    {
+        Trip trip = GivenTrip();
+        decimal expectedPrice = 55m;
+        GivenNow(TimeSpan.FromMinutes(18));
+
+        Payments
+            .Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
+            .Returns(true);
+
+        Service.EndTrip(trip.Id);
+
+        Trips.Verify(r => r.Save(It.IsAny<Trip>()), Times.Once());
+        Payments.Verify(p => p.Charge(trip.CustomerId, expectedPrice), Times.Once());
+        Payments.VerifyNoOtherCalls();
+    }
 }
