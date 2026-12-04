@@ -16,6 +16,11 @@ Status: öppen
 
 ## F3: Felaktig prisberäkning vid 60,5 sekunder
 
+Regel: T3
+Hittat av: jenny
+Allvar: Medel
+Status: öppen
+
 **Issue:** #15 – TripService T3
 
 **Test:** `EndTrip_After60Point5Seconds_ShouldCost15`
@@ -33,4 +38,4 @@ I `TripService.cs` omvandlas restiden till `int`, vilket gör att 60,5 sekunder 
 **Testresultat:** FAILED – `Assert.Equal()` visade Expected: 15, Actual: 12.50.
 
 **Åtgärd:**
-Felet har dokumenterats. `TripService.cs` lämnas oförändrad under fyndfasen. Testet ska markeras som överhoppat med hänvisning till detta fynd tills felet har åtgärdats.
+Felet har dokumenterats. `TripService.cs` lämnas oförändrad under fyndfasen. Testet ska vara överhoppat med hänvisning till F3 tills felet har åtgärdats.
