@@ -1,5 +1,6 @@
 using CityBike.Core;
 using Xunit;
+using Moq;
 
 namespace CityBike.Tests;
 
@@ -17,6 +18,9 @@ public class TripServiceT3Tests : TripServiceTestBase
     // Arrange
     var trip = GivenTrip();
     GivenNow(TimeSpan.FromSeconds(seconds));
+    decimal expected = decimal.Parse(
+    expectedPrice,
+    System.Globalization.CultureInfo.InvariantCulture);
     Payments.Setup(p => p.Charge(
         trip.CustomerId, decimal.Parse(expectedPrice,
             System.Globalization.CultureInfo.InvariantCulture)))
@@ -30,6 +34,13 @@ public class TripServiceT3Tests : TripServiceTestBase
         System.Globalization.CultureInfo.InvariantCulture), trip.Price);
 
     Assert.Equal(EndTripResult.Completed, result);
+    Payments.Verify(
+    p => p.Charge(trip.CustomerId, expected),
+    Times.Once);
+
+    Trips.Verify(
+        r => r.Save(trip),
+        Times.Once);
   }
 
   [Fact(Skip = "T3-01: Fel vid 60,5 sekunder. Se docs/fynd.md")]
