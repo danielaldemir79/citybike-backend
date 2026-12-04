@@ -11,10 +11,7 @@ public class TripServiceT4T5Tests : TripServiceTestBase
     {
         Trip trip = GivenTrip();
         GivenNow(TimeSpan.FromMinutes(18));
-
-        Payments
-            .Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
-            .Returns(true);
+        GivenPaymentResult(succeeds: true);
 
         EndTripResult result = Service.EndTrip(trip.Id);
 
@@ -29,10 +26,7 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         DateTime expectedEnd = Start + duration;
         decimal expectedPrice = 55m;
         GivenNow(duration);
-
-        Payments
-            .Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
-            .Returns(true);
+        GivenPaymentResult(succeeds: true);
 
         Service.EndTrip(trip.Id);
 
@@ -48,15 +42,19 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         Trip trip = GivenTrip();
         decimal expectedPrice = 55m;
         GivenNow(TimeSpan.FromMinutes(18));
-
-        Payments
-            .Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
-            .Returns(true);
+        GivenPaymentResult(succeeds: true);
 
         Service.EndTrip(trip.Id);
 
         Trips.Verify(r => r.Save(It.IsAny<Trip>()), Times.Once());
         Payments.Verify(p => p.Charge(trip.CustomerId, expectedPrice), Times.Once());
         Payments.VerifyNoOtherCalls();
+    }
+
+    private void GivenPaymentResult(bool succeeds)
+    {
+        Payments
+            .Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
+            .Returns(succeeds);
     }
 }
