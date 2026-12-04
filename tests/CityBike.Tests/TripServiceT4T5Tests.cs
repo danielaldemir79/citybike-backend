@@ -63,6 +63,19 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         Assert.Equal(EndTripResult.PaymentFailed, result);
     }
 
+    [Fact(Skip = "Fynd F2: Resan sparas som avslutad trots misslyckad betalning. Se docs/fynd.md")]
+    public void EndTrip_PaymentFails_DoesNotSaveTripAsEnded()
+    {
+        Trip trip = GivenTrip();
+        GivenNow(TimeSpan.FromMinutes(18));
+        GivenPaymentResult(succeeds: false);
+
+        Service.EndTrip(trip.Id);
+
+        Trips.Verify(r => r.Save(It.Is<Trip>(t => t.EndedAtUtc != null)), Times.Never());
+        Assert.Null(trip.EndedAtUtc);
+    }
+
     private void GivenPaymentResult(bool succeeds)
     {
         Payments
