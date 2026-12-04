@@ -51,6 +51,8 @@ public class AdminEndpointTests : IClassFixture<WebApplicationFactory<Program>>
         HttpResponseMessage response =
             await _client.SendAsync(CreateAdminRequest("test-admin-key"));
 
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
         int[]? customerIds = await response.Content.ReadFromJsonAsync<int[]>();
 
         Assert.Equal(new[] { 42, 43 }, customerIds);
