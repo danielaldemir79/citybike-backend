@@ -51,6 +51,18 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         Payments.VerifyNoOtherCalls();
     }
 
+    [Fact]
+    public void EndTrip_PaymentFails_ReturnsPaymentFailed()
+    {
+        Trip trip = GivenTrip();
+        GivenNow(TimeSpan.FromMinutes(18));
+        GivenPaymentResult(succeeds: false);
+
+        EndTripResult result = Service.EndTrip(trip.Id);
+
+        Assert.Equal(EndTripResult.PaymentFailed, result);
+    }
+
     private void GivenPaymentResult(bool succeeds)
     {
         Payments
