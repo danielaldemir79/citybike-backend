@@ -31,4 +31,23 @@ public class TripServiceT3Tests : TripServiceTestBase
 
     Assert.Equal(EndTripResult.Completed, result);
   }
+
+  [Fact]
+  public void EndTrip_After60Point5Seconds_ShouldCost15()
+  {
+    // Arrange
+    var trip = GivenTrip();
+    GivenNow(TimeSpan.FromMilliseconds(60500));
+
+    Payments.Setup(p => p.Charge(trip.CustomerId, 15m))
+            .Returns(true);
+
+    // Act
+    var result = Service.EndTrip(trip.Id);
+
+    // Assert
+    Assert.Equal(15m, trip.Price);
+    Assert.Equal(EndTripResult.Completed, result);
+  }
+
 }
