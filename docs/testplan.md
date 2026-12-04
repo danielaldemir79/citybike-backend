@@ -14,6 +14,7 @@ Planen gäller modulen TripService som avslutar en resa: den hämtar resan, räk
 | Sluttid före starttid ger negativt pris eller krasch | 2 | 2 | 4 |
 | Avslut av redan avslutad resa debiterar igen | 2 | 3 | 6 |
 | Tester rättar koden i fel ordning så att fynd inte dokumenteras | 2 | 2 | 4 |
+| Admin-API:et kan anropas utan giltig nyckel | 1 | 3 | 3 |
 
 ## Testnivåer och verktyg
 
@@ -43,6 +44,7 @@ Reglerna fördelas enligt gruppplanen: en medlem tar T1 och T2, en tar T3, en ta
 | Regel | Tekniskt val | Bevis |
 | --- | --- | --- |
 | GDPR, uppgiftsminimering | Endast fiktiva id-nummer i testdata, inga personuppgifter i loggar | Testfiler och kodgranskning i pull requests |
+| GDPR, behörighet | Admin-endpointen kräver en API-nyckel från konfiguration och returnerar kund-id i stället för namn | AdminEndpointTests: saknad och fel nyckel ger 401, rätt nyckel ger 200 och endast kund-id |
 | CE, produktsäkerhet | Cykeln låses inte upp och resan avslutas inte när reglerna nekar | Tester för T1, T2 och T6 utan betalning |
 | Cyber Resilience Act | Inga hemligheter i repot, beroenden hämtas via NuGet och CI bygger från källkod | Repohistorik och grön CI-körning |
 
