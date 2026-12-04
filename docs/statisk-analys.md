@@ -6,7 +6,7 @@
     dotnet build CityBike.slnx --configuration Release --no-incremental -p:AnalysisLevel=latest-recommended -p:EnforceCodeStyleInBuild=true
 
 ## Datum och commit
-Provkörning 2026-12-04, commit `xxxxxxx`. Slutlig körning på den färdiga kodbasen görs före inlämningen och uppdateras här.
+Provkörning 2026-12-04, commit `9964435`. Slutlig körning på den färdiga kodbasen görs före inlämningen och uppdateras här.
 
 ## Fynd
 
