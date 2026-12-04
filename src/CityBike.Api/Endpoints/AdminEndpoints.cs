@@ -2,6 +2,8 @@ namespace CityBike.Api.Endpoints;
 
 public static class AdminEndpoints
 {
+    private static readonly int[] CustomerIds = [42, 43];
+
     public static IEndpointRouteBuilder MapAdminEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGet("/api/admin/customers", (
@@ -18,7 +20,7 @@ public static class AdminEndpoints
                 return Results.Unauthorized();
             }
 
-            return Results.Ok(new[] { 42, 43 });
+            return Results.Ok(CustomerIds);
         });
 
         return endpoints;
