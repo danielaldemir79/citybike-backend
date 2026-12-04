@@ -7,10 +7,10 @@ public abstract class TripServiceTestBase
 {
     protected static readonly DateTime Start = new(2026, 12, 9, 10, 0, 0, DateTimeKind.Utc);
 
-    protected readonly Mock<ITripRepository> Trips = new();
-    protected readonly Mock<IPaymentClient> Payments = new();
-    protected readonly Mock<IClock> Clock = new();
-    protected readonly TripService Service;
+    protected Mock<ITripRepository> Trips = new();
+    protected Mock<IPaymentClient> Payments = new();
+    protected Mock<IClock> Clock = new();
+    protected TripService Service;
 
     protected TripServiceTestBase()
     {
