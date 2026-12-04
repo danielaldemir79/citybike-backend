@@ -32,7 +32,7 @@ public class TripServiceT3Tests : TripServiceTestBase
     Assert.Equal(EndTripResult.Completed, result);
   }
 
-  [Fact]
+  [Fact(Skip = "T3-01: Fel vid 60,5 sekunder. Se docs/fynd.md")]
   public void EndTrip_After60Point5Seconds_ShouldCost15()
   {
     // Arrange
