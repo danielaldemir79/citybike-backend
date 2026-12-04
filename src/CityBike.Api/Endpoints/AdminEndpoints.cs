@@ -18,7 +18,7 @@ public static class AdminEndpoints
                 return Results.Unauthorized();
             }
 
-            return Results.Ok(new[] { "Anna Svensson", "Bo Karlsson" });
+            return Results.Ok(new[] { 42, 43 });
         });
 
         return endpoints;

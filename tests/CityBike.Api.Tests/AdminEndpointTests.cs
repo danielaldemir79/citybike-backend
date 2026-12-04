@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -42,6 +43,17 @@ public class AdminEndpointTests : IClassFixture<WebApplicationFactory<Program>>
             await _client.SendAsync(CreateAdminRequest("test-admin-key"));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetAdminCustomers_WithKey_ReturnsCustomerIdsWithoutNames()
+    {
+        HttpResponseMessage response =
+            await _client.SendAsync(CreateAdminRequest("test-admin-key"));
+
+        int[]? customerIds = await response.Content.ReadFromJsonAsync<int[]>();
+
+        Assert.Equal(new[] { 42, 43 }, customerIds);
     }
 
     [Fact]
