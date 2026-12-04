@@ -76,6 +76,24 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         Assert.Null(trip.EndedAtUtc);
     }
 
+    [Fact(Skip = "Fynd F2: Resan sparas som avslutad före betalning, så ett nytt försök ger AlreadyEnded. Se docs/fynd.md")]
+    public void EndTrip_PaymentFailsThenSucceeds_CompletesOnRetry()
+    {
+        Trip trip = GivenTrip();
+        GivenNow(TimeSpan.FromMinutes(18));
+
+        Payments
+            .SetupSequence(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()))
+            .Returns(false)
+            .Returns(true);
+
+        Service.EndTrip(trip.Id);
+        EndTripResult retryResult = Service.EndTrip(trip.Id);
+
+        Assert.Equal(EndTripResult.Completed, retryResult);
+        Payments.Verify(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()), Times.Exactly(2));
+    }
+
     private void GivenPaymentResult(bool succeeds)
     {
         Payments
