@@ -1,6 +1,20 @@
 # Fynd
 
-## T3-01: Felaktig prisberäkning vid 60,5 sekunder
+## F1: Sluttid före starttid ger exception i stället för InvalidTrip
+
+Regel: T6
+Hittat av: fexell
+Allvar: Medel
+Status: öppen
+
+## F2: Resan sparas som avslutad trots misslyckad betalning
+
+Regel: T5
+Hittat av: fexell
+Allvar: Hög
+Status: öppen
+
+## F3: Felaktig prisberäkning vid 60,5 sekunder
 
 **Issue:** #15 – TripService T3
 

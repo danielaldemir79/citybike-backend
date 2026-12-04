@@ -43,7 +43,7 @@ public class TripServiceT3Tests : TripServiceTestBase
         Times.Once);
   }
 
-  [Fact(Skip = "T3-01: Fel vid 60,5 sekunder. Se docs/fynd.md")]
+  [Fact(Skip = "F3: Fel vid 60,5 sekunder. Se docs/fynd.md")]
   public void EndTrip_After60Point5Seconds_ShouldCost15()
   {
     // Arrange
