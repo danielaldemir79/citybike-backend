@@ -22,6 +22,21 @@ public class AdminEndpointTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
+    public async Task GetAdminCustomers_WithWrongKey_ReturnsUnauthorized()
+    {
+        var request = new HttpRequestMessage(
+            HttpMethod.Get,
+            "/api/admin/customers");
+
+        request.Headers.Add("X-Api-Key", "wrong-key");
+
+        HttpResponseMessage response =
+            await _client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
     public async Task GetAdminCustomers_WithKey_ReturnsOk()
     {
         var request = new HttpRequestMessage(
