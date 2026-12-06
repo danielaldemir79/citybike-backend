@@ -1,9 +1,11 @@
 # Statisk kodanalys
 
 ## Verktyg och kommando
-.NET:s inbyggda kodanalys (Roslyn analyzers) med utökad regelnivå och kodstilsregler från `.editorconfig`:
+.NET:s inbyggda kodanalys (Roslyn analyzers) med utökad regelnivå och kodstilsregler från `.editorconfig`. Inställningarna ligger i `Directory.Build.props` i repots rot och gäller därför för alla projekt, både lokalt och i CI:
 
-    dotnet build CityBike.slnx --configuration Release --no-incremental -p:AnalysisLevel=latest-recommended -p:EnforceCodeStyleInBuild=true
+    dotnet build CityBike.slnx --configuration Release --no-incremental
+
+Justeringar av enskilda regler (till exempel avstängningar för testprojekten) görs i `.editorconfig`.
 
 ## Datum och commit
 Provkörning 2026-12-04, commit `9964435`. Slutlig körning på den färdiga kodbasen görs före inlämningen och uppdateras här.
