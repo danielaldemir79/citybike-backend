@@ -1,6 +1,9 @@
 
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
+using CityBike.Core;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CityBike.Api.Tests;
 
@@ -45,6 +48,9 @@ public class BookingEndpointTests
 
     // Assert
     Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+    string responseText = await response.Content.ReadAsStringAsync();
+    Assert.Contains("Cykeln är inte tillgänglig.", responseText);
   }
   [Fact]
   public async Task BookBike_LowBattery_ReturnsConflict()
@@ -55,6 +61,38 @@ public class BookingEndpointTests
 
     // Assert
     Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+    string responseText = await response.Content.ReadAsStringAsync();
+    Assert.Contains("Cykeln har för låg batterinivå.", responseText);
+  }
+  [Fact]
+  public async Task BookBike_UnlockFailed_ReturnsBadGateway()
+  {
+    // Arrange
+    using var factory = new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+          builder.ConfigureTestServices(services =>
+          {
+            services.AddScoped<IUnlockClient, FailedUnlockClient>();
+          });
+        });
+
+    using HttpClient client = factory.CreateClient();
+
+    // Act
+    HttpResponseMessage response =
+        await client.PostAsync("/api/bookings/1", null);
+
+    // Assert
+    Assert.Equal(HttpStatusCode.BadGateway, response.StatusCode);
+  }
+  private class FailedUnlockClient : IUnlockClient
+  {
+    public bool Unlock(int bikeId)
+    {
+      return false;
+    }
   }
 }
 
