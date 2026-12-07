@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace CityBike.Core;
 
 public class PriceCalculator
@@ -6,6 +8,7 @@ public class PriceCalculator
     public const decimal PricePerStartedMinute = 2.50m;
     public const decimal MaxPrice = 250m;
 
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Instansmetod eftersom PriceCalculator registreras i DI och injiceras i TripService.")]
     public decimal Calculate(int seconds)
     {
         if (seconds < 0)
