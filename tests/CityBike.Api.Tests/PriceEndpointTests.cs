@@ -6,6 +6,8 @@ namespace CityBike.Api.Tests;
 
 public record PriceResponse(int Seconds, decimal Price);
 
+public record ErrorResponse(string Error);
+
 public class PriceEndpointTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly HttpClient _client;
@@ -30,21 +32,19 @@ public class PriceEndpointTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(15m, body.Price);
     }
 
-    [Fact]
-    public async Task GetPrice_NegativeSeconds_ReturnsBadRequest()
+    public static TheoryData<int, decimal> ValidPrices => new()
     {
-        HttpResponseMessage response =
-            await _client.GetAsync("/api/price?seconds=-5");
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-    }
+        { 0, 10m },       // P1: bara upplåsning
+        { 60, 12.50m },   // exakt en minut
+        { 1080, 55m },    // 18 minuter, systembeskrivningens exempel
+        { 5700, 247.50m }, // 95 minuter, sista priset under taket
+        { 5701, 250m },   // 96 påbörjade minuter, taket nås (P3)
+        { 6000, 250m },   // 100 minuter, begränsas av P3
+    };
 
     [Theory]
-    [InlineData(0, 10)]
-    [InlineData(60, 12.5)]
-    [InlineData(1080, 55)]
-    [InlineData(6000, 250)]
-    public async Task GetPrice_ValidSeconds_ReturnsExpectedPrice(int seconds, double expectedPrice)
+    [MemberData(nameof(ValidPrices))]
+    public async Task GetPrice_ValidSeconds_ReturnsExpectedPrice(int seconds, decimal expectedPrice)
     {
         HttpResponseMessage response = await _client.GetAsync($"/api/price?seconds={seconds}");
 
@@ -54,7 +54,7 @@ public class PriceEndpointTests : IClassFixture<WebApplicationFactory<Program>>
 
         Assert.NotNull(body);
         Assert.Equal(seconds, body.Seconds);
-        Assert.Equal((decimal)expectedPrice, body.Price);
+        Assert.Equal(expectedPrice, body.Price);
     }
 
     [Theory]
@@ -68,14 +68,18 @@ public class PriceEndpointTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
-    [Fact]
-    public async Task GetPrice_NegativeSeconds_ReturnsClearErrorMessage()
+    [Theory]
+    [InlineData(-1)]  // gränsvärde, första ogiltiga värdet
+    [InlineData(-5)]
+    public async Task GetPrice_NegativeSeconds_ReturnsBadRequestWithClearErrorMessage(int seconds)
     {
-        HttpResponseMessage response = await _client.GetAsync("/api/price?seconds=-5");
-
-        string body = await response.Content.ReadAsStringAsync();
+        HttpResponseMessage response = await _client.GetAsync($"/api/price?seconds={seconds}");
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains("får inte vara negativt", body);
+
+        ErrorResponse? body = await response.Content.ReadFromJsonAsync<ErrorResponse>();
+
+        Assert.NotNull(body);
+        Assert.Contains("får inte vara negativt", body.Error);
     }
 }
