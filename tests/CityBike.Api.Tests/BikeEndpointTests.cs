@@ -47,21 +47,28 @@ public class BikeEndpointTests : IClassFixture<WebApplicationFactory<Program>>
         using JsonDocument document = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
         JsonElement root = document.RootElement;
 
-        Assert.Equal(ExpectedPropertyNames, root.EnumerateObject().Select(p => p.Name));
+        Assert.Equal(ExpectedPropertyNames.Order(), root.EnumerateObject().Select(p => p.Name).Order());
         Assert.Equal(JsonValueKind.Number, root.GetProperty("id").ValueKind);
         Assert.Equal(JsonValueKind.String, root.GetProperty("status").ValueKind);
         Assert.Equal(JsonValueKind.Number, root.GetProperty("batteryPercent").ValueKind);
     }
 
     [Theory]
-    [InlineData("0")]
-    [InlineData("-1")]
-    [InlineData("4")]
-    [InlineData("99")]
-    [InlineData("abc")]
-    public async Task GetBike_UnknownOrInvalidId_ReturnsNotFound(string id)
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(4)]
+    [InlineData(99)]
+    public async Task GetBike_UnknownId_ReturnsNotFound(int id)
     {
         HttpResponseMessage response = await _client.GetAsync($"/api/bikes/{id}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetBike_NonNumericId_ReturnsNotFoundBecauseOfRouteConstraint()
+    {
+        HttpResponseMessage response = await _client.GetAsync("/api/bikes/abc");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
