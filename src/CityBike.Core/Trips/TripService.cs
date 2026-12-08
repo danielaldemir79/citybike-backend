@@ -43,12 +43,15 @@ public class TripService
         int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
         decimal price = _priceCalculator.Calculate(seconds);
 
+        if (!_payments.Charge(trip.CustomerId, price))
+        {
+            return EndTripResult.PaymentFailed;
+        }
+
         trip.EndedAtUtc = now;
         trip.Price = price;
         _trips.Save(trip);
 
-        bool paid = _payments.Charge(trip.CustomerId, price);
-
-        return paid ? EndTripResult.Completed : EndTripResult.PaymentFailed;
+        return EndTripResult.Completed;
     }
 }
