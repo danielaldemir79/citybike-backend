@@ -79,9 +79,10 @@ Låt terminalen vara öppen. API:t körs nu på `http://localhost:5161`.
 Invoke-RestMethod "http://localhost:5161/api/price?seconds=61"
 Invoke-RestMethod "http://localhost:5161/api/bikes/1"
 Invoke-RestMethod "http://localhost:5161/api/admin/customers" -Headers @{ "X-Api-Key" = "test-admin-key" }
+Invoke-RestMethod -Method Post "http://localhost:5161/api/bookings/1"
 ```
 
-Prisfrågan ska ge priset 15 kr. Cykelfrågan ska returnera cykelns uppgifter och administratörsfrågan ska ge ett godkänt svar.
+Prisfrågan ska ge priset 15 kr. Cykelfrågan ska returnera cykelns uppgifter och administratörsfrågan ska ge ett godkänt svar. Bokningsfrågan ska svara att cykeln har låsts upp.
 
 Stoppa API:t med `Ctrl+C` i den första terminalen.
 
@@ -90,6 +91,7 @@ Stoppa API:t med `Ctrl+C` i den första terminalen.
 ## Underlag för bedömning
 
 - Domänlogiken finns i `src/CityBike.Core`.
+- TripService och reglerna T1 till T6 finns i `src/CityBike.Core/Trips`, med tester i `tests/CityBike.Tests` och dokumenterade fynd i `docs/fynd.md`.
 - API-endpoints finns i `src/CityBike.Api`.
 - Enhets- och Moq-tester finns i `tests/CityBike.Tests`.
 - Integrationstester mot Web API finns i `tests/CityBike.Api.Tests`.
@@ -107,9 +109,11 @@ tests/
   CityBike.Api.Tests/  integrationstester mot testserver
 docs/
   00-systembeskrivning.md
+  fynd.md
   gruppplan.md
-  testplan.md
   statisk-analys.md
+  teamregler.md
+  testplan.md
 ```
 
 ## Arbetssätt
@@ -137,5 +141,7 @@ fix/kort-beskrivning
 
 - [Systembeskrivning](docs/00-systembeskrivning.md)
 - [Gruppplan](docs/gruppplan.md)
+- [Teamregler](docs/teamregler.md)
 - [Testplan](docs/testplan.md)
+- [Fynd](docs/fynd.md)
 - [Statisk kodanalys](docs/statisk-analys.md)
