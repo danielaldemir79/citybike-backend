@@ -5,7 +5,16 @@
 Regel: T6
 Hittat av: fexell
 Allvar: Medel
-Status: öppen
+Status: åtgärdad
+
+**Orsak:**
+När sluttiden låg före starttiden blev restiden negativ, och `PriceCalculator.Calculate` kastade `ArgumentOutOfRangeException`.
+
+**Åtgärd:**
+`TripService.EndTrip` kontrollerar nu att sluttiden inte ligger före starttiden innan priset beräknas. Då returneras `InvalidTrip` utan att resan sparas eller kunden debiteras.
+
+**Verifiering:**
+`Skip` är borttaget från båda testerna i `TripServiceT6Tests.cs`, och de är gröna.
 
 ## F2: Resan sparas som avslutad trots misslyckad betalning
 

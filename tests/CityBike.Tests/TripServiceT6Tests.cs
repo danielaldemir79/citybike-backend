@@ -5,7 +5,7 @@ namespace CityBike.Tests;
 
 public class TripServiceT6Tests : TripServiceTestBase
 {
-  [Fact(Skip = "Fynd F1: Sluttid före starttid ger exception istället för InvalidTrip. Se docs/fynd.md")]
+  [Fact]
   public void EndTrip_EndTimeBeforeStartTime_ReturnsInvalidTrip()
   {
     GivenTrip();
@@ -16,7 +16,7 @@ public class TripServiceT6Tests : TripServiceTestBase
     Assert.Equal(EndTripResult.InvalidTrip, result);
   }
 
-  [Fact(Skip = "Fynd F1: Sluttid före starttid ger exception istället för InvalidTrip. Se docs/fynd.md")]
+  [Fact]
   public void EndTrip_EndTimeBeforeStartTime_DoesNotChangeOrSaveTrip()
   {
     Trip trip = GivenTrip();
