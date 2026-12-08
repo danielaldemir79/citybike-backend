@@ -8,7 +8,8 @@
 Justeringar av enskilda regler (till exempel avstängningar för testprojekten) görs i `.editorconfig`.
 
 ## Datum och commit
-Provkörning 2026-12-04, commit `9964435`. Slutlig körning på den färdiga kodbasen görs före inlämningen och uppdateras här.
+- Provkörning 2026-12-04, commit `9964435`.
+- Slutlig körning 2026-12-08 på den färdiga kodbasen, commit `9ab82dd`: 0 varningar, 0 fel. Testsviten: total: 77, failed: 0, succeeded: 77, skipped: 0.
 
 ## Fynd
 
