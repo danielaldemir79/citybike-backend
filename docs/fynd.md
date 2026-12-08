@@ -19,7 +19,7 @@ Status: öppen
 Regel: T3
 Hittat av: jenny
 Allvar: Medel
-Status: öppen
+Status: åtgärdad och verifierad
 
 **Issue:** #15 – TripService T3
 
@@ -38,4 +38,15 @@ I `TripService.cs` omvandlas restiden till `int`, vilket gör att 60,5 sekunder 
 **Testresultat:** FAILED – `Assert.Equal()` visade Expected: 15, Actual: 12.50.
 
 **Åtgärd:**
-Felet har dokumenterats. `TripService.cs` lämnas oförändrad under fyndfasen. Testet ska vara överhoppat med hänvisning till F3 tills felet har åtgärdats.
+
+Felet har åtgärdats inom Issue #18. I `TripService.cs` ersattes omvandlingen av restiden till `int` med `Math.Ceiling()`, så att påbörjade sekunder avrundas uppåt innan priset beräknas.
+
+Testet `EndTrip_After60Point5Seconds_ShouldCost15` aktiverades genom att `Skip` togs bort.
+
+**Verifiering:**
+
+- Före rättningen: FAILED – Expected: 15, Actual: 12.50.
+- Efter rättningen: PASSED – 1 test lyckades, 0 misslyckades, 0 överhoppades.
+- Hela testsviten kördes i Release-läge: 74 tester totalt, 69 lyckades, 0 misslyckades och 5 överhoppades.
+
+**Status:** Felet F3 är rättat och testet T3 är grönt utan `Skip`.
