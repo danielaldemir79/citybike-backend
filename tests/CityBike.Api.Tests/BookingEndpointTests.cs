@@ -87,7 +87,7 @@ public class BookingEndpointTests
     // Assert
     Assert.Equal(HttpStatusCode.BadGateway, response.StatusCode);
   }
-  private class FailedUnlockClient : IUnlockClient
+  private sealed class FailedUnlockClient : IUnlockClient
   {
     public bool Unlock(int bikeId)
     {
