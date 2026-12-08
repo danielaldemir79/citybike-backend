@@ -21,7 +21,7 @@ När sluttiden låg före starttiden blev restiden negativ, och `PriceCalculator
 Regel: T5
 Hittat av: fexell
 Allvar: Hög
-Status: åtgärdad och verifierad lokalt, inte mergad
+Status:åtgärdad och verifierad
 
 **Före rättning:** Vid misslyckad betalning sparades resan som avslutad, och ett nytt försök gav `AlreadyEnded` i stället för `Completed`.
 
@@ -29,7 +29,7 @@ Status: åtgärdad och verifierad lokalt, inte mergad
 
 **Verifiering:** De tre tidigare överhoppade enhets- och integrationstesterna passerar. De kontrollerar att resan förblir oavslutad och att ett nytt betalningsförsök kan lyckas.
 
-**Testkörning:** `dotnet test CityBike.slnx --configuration Release --no-restore` gav 76 tester: 74 godkända, 0 misslyckade och 2 överhoppade (F1).
+**Testkörning:** `dotnet test CityBike.slnx --configuration Release` gav 77 tester: 77 godkända, 0 misslyckade och 0 överhoppade.
 
 ## F3: Felaktig prisberäkning vid 60,5 sekunder
 
