@@ -43,21 +43,27 @@ public class TripServiceT3Tests : TripServiceTestBase
         Times.Once);
   }
 
-  [Fact(Skip = "F3: Fel vid 60,5 sekunder. Se docs/fynd.md")]
-  public void EndTrip_After60Point5Seconds_ShouldCost15()
+  [Theory]
+  [InlineData(59500, 12.5)]
+  [InlineData(60000, 12.5)]
+  [InlineData(60500, 15.0)]
+  public void EndTrip_WithFractionalSeconds_ShouldCalculateCorrectPrice(
+      int milliseconds, double expectedPrice)
   {
     // Arrange
     var trip = GivenTrip();
-    GivenNow(TimeSpan.FromMilliseconds(60500));
+    GivenNow(TimeSpan.FromMilliseconds(milliseconds));
 
-    Payments.Setup(p => p.Charge(trip.CustomerId, 15m))
+    decimal expected = (decimal)expectedPrice;
+
+    Payments.Setup(p => p.Charge(trip.CustomerId, expected))
             .Returns(true);
 
     // Act
     var result = Service.EndTrip(trip.Id);
 
     // Assert
-    Assert.Equal(15m, trip.Price);
+    Assert.Equal(expected, trip.Price);
     Assert.Equal(EndTripResult.Completed, result);
   }
 
