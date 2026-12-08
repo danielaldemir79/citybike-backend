@@ -38,7 +38,7 @@ public class TripServiceIntegrationTests
     Assert.Equal(55m, charge.Amount);
   }
 
-  [Fact(Skip = "Fynd F2: Resan sparas som avslutad före betalning, så ett nytt försök ger AlreadyEnded. Se docs/fynd.md")]
+  [Fact]
   public void EndTrip_PaymentFailsThenRetrySucceeds_CompletesOnSecondAttempt()
   {
     GivenTrip();
@@ -49,6 +49,7 @@ public class TripServiceIntegrationTests
 
     Assert.Equal(EndTripResult.PaymentFailed, first);
     Assert.Null(_repository.GetById(1)!.EndedAtUtc);
+    Assert.Null(_repository.GetById(1)!.Price);
 
     _payments.ShouldSucceed = true;
     EndTripResult second = _service.EndTrip(1);

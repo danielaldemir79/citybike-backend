@@ -12,7 +12,15 @@ Status: öppen
 Regel: T5
 Hittat av: fexell
 Allvar: Hög
-Status: öppen
+Status: åtgärdad och verifierad lokalt, inte mergad
+
+**Före rättning:** Vid misslyckad betalning sparades resan som avslutad, och ett nytt försök gav `AlreadyEnded` i stället för `Completed`.
+
+**Åtgärd:** Betalningen genomförs innan resan ändras och sparas. Vid misslyckad betalning returneras `PaymentFailed` utan att resan ändras.
+
+**Verifiering:** De tre tidigare överhoppade enhets- och integrationstesterna passerar. De kontrollerar att resan förblir oavslutad och att ett nytt betalningsförsök kan lyckas.
+
+**Testkörning:** `dotnet test CityBike.slnx --configuration Release --no-restore` gav 76 tester: 74 godkända, 0 misslyckade och 2 överhoppade (F1).
 
 ## F3: Felaktig prisberäkning vid 60,5 sekunder
 
