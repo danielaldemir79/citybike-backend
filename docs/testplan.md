@@ -51,3 +51,13 @@ Reglerna fördelas enligt gruppplanen: en medlem tar T1 och T2, en tar T3, en ta
 ## Kriterier för klart
 
 Alla regler T1 till T6 har tester, hela testsviten är grön i CI, varje överhoppat test pekar på ett fynd i docs/fynd.md, alla fynd är rättade och testerna aktiverade igen före inlämningen, och varje medlem syns i commit- och granskningshistoriken.
+
+## Resultat
+
+Testkörningen i Release-läge gav 45 enhets- och domäntester och 32 API-tester, totalt 77 godkända tester. Inga tester misslyckades eller överhoppades. I de 45 testerna ingår även integrationstestet för TripService.
+
+Tre fel hittades och samtliga tre rättades: F1 (sluttid före starttid), F2 (misslyckad betalning) och F3 (pris vid sekundbråk). Detaljer och verifiering finns i [fynd.md](fynd.md).
+
+Kodanalysen gav totalt 44 varningar före åtgärderna: 42 i provkörningen och två som tillkom senare. Efter rättningar och motiverade regelundantag var antalet 0. Se [statisk-analys.md](statisk-analys.md).
+
+Testningen utökades med ett gränsvärdestest för sluttid 0,5 sekunder före starttid efter fynd F1. Tidigare överhoppade tester aktiverades igen efter rättning.
