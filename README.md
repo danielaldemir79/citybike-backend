@@ -111,7 +111,7 @@ docs/
   00-systembeskrivning.md
   fynd.md
   gruppplan.md
-  statisk-analys.md
+  kodanalys.md
   teamregler.md
   testplan.md
 ```
@@ -144,4 +144,4 @@ fix/kort-beskrivning
 - [Teamregler](docs/teamregler.md)
 - [Testplan](docs/testplan.md)
 - [Fynd](docs/fynd.md)
-- [Statisk kodanalys](docs/statisk-analys.md)
+- [Kodanalys](docs/kodanalys.md)
