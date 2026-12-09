@@ -24,12 +24,12 @@ Enhetstester skrivs i xUnit med Moq för ITripRepository, IPaymentClient och ICl
 
 | Regel | Testfall |
 | --- | --- |
-| T1 Okänd resa ger TripNotFound utan betalning | TripServiceT1T2Tests |
-| T2 Redan avslutad resa ger AlreadyEnded utan betalning | TripServiceT1T2Tests |
+| T1 Okänd resa ger TripNotFound utan betalning | TripServiceT1T2Tests och TripServiceIntegrationTests |
+| T2 Redan avslutad resa ger AlreadyEnded utan betalning | TripServiceT1T2Tests och TripServiceIntegrationTests |
 | T3 Priset följer P1 till P3, påbörjad minut räknas | TripServiceT3Tests med 0, 59, 60, 61 och 1080 sekunder samt sekundbråk |
-| T4 Lyckad betalning ger Completed, sparas med sluttid och pris, debiteras exakt en gång | TripServiceT4T5Tests |
-| T5 Misslyckad betalning ger PaymentFailed och resan sparas inte som avslutad | TripServiceT4T5Tests |
-| T6 Sluttid före starttid ger InvalidTrip utan betalning | TripServiceT6Tests och TripServiceIntegrationTests |
+| T4 Lyckad betalning ger Completed, sparas med sluttid och pris, debiteras exakt en gång | TripServiceT4T5Tests och TripServiceIntegrationTests |
+| T5 Misslyckad betalning ger PaymentFailed och resan sparas inte som avslutad | TripServiceT4T5Tests och TripServiceIntegrationTests |
+| T6 Sluttid före starttid ger InvalidTrip utan betalning | TripServiceT6Tests |
 
 ## Miljö och data
 
@@ -54,10 +54,10 @@ Alla regler T1 till T6 har tester, hela testsviten är grön i CI, varje överho
 
 ## Resultat
 
-Testkörningen i Release-läge gav 45 enhets- och domäntester och 32 API-tester, totalt 77 godkända tester. Inga tester misslyckades eller överhoppades. I de 45 testerna ingår även integrationstestet för TripService.
+**Antal tester per nivå:** Testkörningen i Release-läge gav 45 enhets- och domäntester och 32 API-tester, totalt 77 godkända tester. Inga tester misslyckades eller överhoppades. I de 45 testerna ingår även integrationstestet för TripService.
 
-Tre fel hittades och samtliga tre rättades: F1 (sluttid före starttid), F2 (misslyckad betalning) och F3 (pris vid sekundbråk). Detaljer och verifiering finns i [fynd.md](fynd.md).
+**Fynd:** Tre fel hittades och samtliga tre rättades: F1 (sluttid före starttid), F2 (misslyckad betalning) och F3 (pris vid sekundbråk). Detaljer och verifiering finns i [fynd.md](fynd.md).
 
-Kodanalysen gav totalt 44 varningar före åtgärderna: 42 i provkörningen och två som tillkom senare. Efter rättningar och motiverade regelundantag var antalet 0. Se [statisk-analys.md](statisk-analys.md).
+**Kodanalys:** Kodanalysen gav totalt 44 varningar före åtgärderna: 42 i provkörningen och två som tillkom senare. Efter rättningar och motiverade regelundantag var antalet 0. Se [kodanalys.md](kodanalys.md).
 
-Testningen utökades med ett gränsvärdestest för sluttid 0,5 sekunder före starttid efter fynd F1. Tidigare överhoppade tester aktiverades igen efter rättning.
+**Avvikelser från planen:** Grundläggande tester för T1-T6 fanns redan den 4 december, i stället för att skrivas den 8 december. Felen rättades den 7-8 december, tidigare än planerat den 9 december. Testningen kompletterades den 8 december, bland annat med ett gränsvärdestest för sluttid 0,5 sekunder före starttid efter fynd F1. Tidigare överhoppade tester aktiverades igen efter rättning.
